@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резюме встречи</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>Резюме встречи</h1>
+      <p class="subtitle">Вставьте расшифровку — получите краткое резюме и список задач.</p>
+      <span id="mode-badge" class="badge" hidden>Демо-режим: отвечает заглушка, не модель</span>
+    </header>
+
+    <section class="card">
+      <label class="label" for="transcript">Текст встречи</label>
+      <textarea id="transcript" class="textarea" rows="9"
+                placeholder="Договорились выпустить первую версию в пятницу. Аня подготовит макет, Борис проверит форму."></textarea>
+      <div class="meta">
+        <button id="example-btn" class="link-btn" type="button">Вставить пример</button>
+        <span id="counter" class="counter">0</span>
+      </div>
+      <p id="hint" class="hint" role="alert" hidden></p>
+      <button id="submit-btn" class="button" type="button">
+        <span class="button-label">Обработать</span>
+        <span class="spinner" hidden aria-hidden="true"></span>
+      </button>
+      <p class="note">Ctrl + Enter — быстрый запуск.</p>
+    </section>
+
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <section id="error" class="card error-card" hidden>
+      <h2>Не получилось обработать</h2>
+      <p id="error-text"></p>
+      <button id="retry-btn" class="button button-secondary" type="button">Повторить</button>
+      <p class="note">Введённый текст сохранён.</p>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <h2>Резюме встречи</h2>
+      <p id="summary" class="summary"></p>
+
+      <h2>Задачи</h2>
+      <ul id="tasks" class="tasks"></ul>
+      <p id="no-tasks" class="note" hidden>На встрече не обсуждали конкретных задач.</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
