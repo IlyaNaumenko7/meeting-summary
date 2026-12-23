@@ -113,8 +113,8 @@ class FakeProvider:
         await asyncio.sleep(self._delay)
         text = " ".join(transcript.split())
         sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
-        summary = ". ".join(sentences[:2]) or text[:200]
-        if not summary.endswith("."):
+        summary = " ".join(sentences[:2]) or text[:200]
+        if summary and not summary.endswith("."):
             summary += "."
 
         tasks = [
